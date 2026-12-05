@@ -1,6 +1,6 @@
 using Combinatorics
 
-function day14(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day14.txt")))
+function day14(input::String)
     return [solve(input, write_to_memory_part1!), solve(input, write_to_memory_part2!)]
 end
 
@@ -37,6 +37,6 @@ function write_to_memory_part2!(memory::Dict{Int64,Int64}, mask::Array{Int64,1},
     baseaddr = convert(Int64, BitArray(addarr |> reverse).chunks[1])
     memory[baseaddr] = val
     for comb in combinations(xinds)
-        memory[baseaddr + sum(2^(36 - i) for i in comb)] = val
+        memory[baseaddr + sum((2^(36 - i) for i in comb); init = 0)] = val
     end
 end
