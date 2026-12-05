@@ -1,4 +1,4 @@
-function day25(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day25.txt")))
+function day25(input::String)
     public = parse.(Int, split(input))
     loopsizes = loopsize.(public)
     l = argmin(loopsizes)

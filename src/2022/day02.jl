@@ -1,4 +1,4 @@
-function day02(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day02.txt")))
+function day02(input::String)
     data = map.(x -> x[1], eachsplit.(eachsplit(rstrip(input), "\n")))
     p1 = sum(play_round(x[1], x[2]) for x ∈ data)
     p2 = sum(play_round(x[1], choose(x[1], x[2])) for x ∈ data)

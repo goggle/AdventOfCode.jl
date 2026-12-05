@@ -1,4 +1,4 @@
-function day06(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day06.txt")))
+function day06(input::String)
     spinput = split(strip(input), "\n\n")
     part1 = replace.(spinput, "\n"=>"") .|> unique .|> length |> sum
 

@@ -3,7 +3,7 @@ struct Wire
     value::Channel{UInt16}
 end
 
-function day07(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day07.txt")))
+function day07(input::String)
     wires = setup(input)
     run!(wires, input)
     part1 = Int(fetch(wires["a"].value))

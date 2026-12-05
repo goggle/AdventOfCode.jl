@@ -57,7 +57,7 @@ end
 receive_pulse!(::Vector{Tuple{AbstractModuleType,AbstractModuleType,Pulse}}, ::Untyped, ::AbstractModuleType, ::Pulse) = nothing
 
 
-function day20(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day20.txt")))
+function day20(input::String)
     graph = parse_input(input)
     return [part1(graph), part2!(graph)]
 end

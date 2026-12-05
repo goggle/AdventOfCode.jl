@@ -1,4 +1,4 @@
-function day11(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day11.txt")))
+function day11(input::String)
     data = parse.(Int, split(rstrip(input)))
     runtime1 = 25
     runtime2 = 75

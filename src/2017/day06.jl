@@ -1,4 +1,4 @@
-function day06(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day06.txt")))
+function day06(input::String)
     blocks = parse.(Int, split(input))
     return solve!(copy(blocks))
 end

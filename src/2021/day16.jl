@@ -5,7 +5,7 @@ struct Packet
     subpackets::Vector{Packet}
 end
 
-function day16(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day16.txt")))
+function day16(input::String)
     inpbits = vcat([BitVector(reverse(x)) for x in digits.(parse.(Int, split(rstrip(input), ""), base = 16), base = 2, pad = 4)]...)
     packets = Vector{Packet}()
     parse_packet!(packets, inpbits, 1)

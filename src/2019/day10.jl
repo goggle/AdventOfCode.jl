@@ -1,6 +1,6 @@
 using LinearAlgebra
 
-function day10(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day10.txt")))
+function day10(input::String)
     asteroidMap = _generate_map(input)
     station, maxAsteroids = _evaluate_best_asteroid(asteroidMap)
     vapo = _vaporize(asteroidMap, station, 200)

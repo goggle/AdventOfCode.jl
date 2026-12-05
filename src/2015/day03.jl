@@ -1,4 +1,4 @@
-function day03(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day03.txt")))
+function day03(input::String)
     return [part1(input), part2(input)]
 end
 

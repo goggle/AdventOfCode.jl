@@ -1,6 +1,6 @@
 using StatsBase
 
-function day10(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day10.txt")))
+function day10(input::String)
     positions, velocities = parse_input(input)
     solve(positions, velocities)
 end

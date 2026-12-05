@@ -1,4 +1,4 @@
-function day13(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day13.txt")))
+function day13(input::String)
     timestamp = parse(Int, split(input)[1])
     ids = [parse(Int, x) for x in split(split(input)[2], ',') if x != "x"]
     pos = findall(x->x!=nothing, tryparse.(Int, split(split(input)[2], ","))) .- 1

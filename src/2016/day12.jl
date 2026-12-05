@@ -1,4 +1,4 @@
-function day12(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day12.txt")))
+function day12(input::String)
     registers = Dict{Char,Int}()
     for c in ('a', 'b', 'c', 'd')
         registers[c] = 0

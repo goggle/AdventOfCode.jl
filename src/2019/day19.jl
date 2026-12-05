@@ -1,4 +1,6 @@
-function day19(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day19.txt")))
+using ..IntCode
+
+function day19(input::String)
     program = parse.(Int, split(input, ','))
 
     p1 = part1(program)

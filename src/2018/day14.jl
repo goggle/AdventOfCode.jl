@@ -5,7 +5,7 @@ mutable struct Data
     twoidx::Int
 end
 
-function day14(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day14.txt")))
+function day14(input::String)
     number = parse(Int, input)
     numbs = digits(number) |> reverse
     data = Data(zeros(UInt8, number*2), 2, 1, 2)

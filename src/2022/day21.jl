@@ -2,7 +2,7 @@ struct Node
     content::Union{Tuple{Union{Int, String, Node}, Union{Int, String, Node}, Char}, Int, String}
 end
 
-function day21(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day21.txt")))
+function day21(input::String)
     number_monkeys, math_monkeys = parse_input(input)
     number_monkeys_p1 = deepcopy(number_monkeys)
     math_monkeys_p1 = deepcopy(math_monkeys)

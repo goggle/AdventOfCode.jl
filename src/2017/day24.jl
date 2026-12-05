@@ -16,7 +16,7 @@ end
 #     print(io, "[$(c.one), $(c.two)]")
 # end
 
-function day24(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day24.txt")))
+function day24(input::String)
     components = map(x -> Component(parse(Int, x[1]), parse(Int, x[2])), split.(split(rstrip(input), '\n'), '/'))
     p1, longest = part1(components)
     p2 = part2(components, longest)

@@ -1,4 +1,4 @@
-function day18(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day18.txt")))
+function day18(input::String)
     coordinates = map(x -> parse.(Int, x), eachsplit.(eachsplit(rstrip(input), "\n"), ','))
 
     M = maximum(x[i] for x in coordinates for i in 1:3)

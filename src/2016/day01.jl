@@ -1,4 +1,4 @@
-function day01(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day01.txt")))
+function day01(input::String)
     instructions = lstrip.(split(rstrip(input), ','))
     dir = 0
     pos = [0, 0]

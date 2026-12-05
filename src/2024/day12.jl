@@ -5,7 +5,7 @@ const NEIGHBORS = (
     CartesianIndex(0, -1)
 )
 
-function day12(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day12.txt")))
+function day12(input::String)
     data = map(x -> x[1], reduce(vcat, permutedims.(map(x -> split(x, ""), split(input)))))
     solve(data)
 end

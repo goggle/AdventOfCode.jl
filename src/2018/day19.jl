@@ -2,7 +2,7 @@ using Primes
 import ..Day16: addr!, addi!, mulr!, muli!, banr!, bani!, borr!, bori!, setr!, seti!, gtir!, gtri!, gtrr!, eqir!, eqri!, eqrr!
 
 
-function day19(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day19.txt")))
+function day19(input::String)
     reg, instructions = parse_input(input)
     p1 = run(reg, instructions)
     p2 = run(reg, instructions, reg0=1)

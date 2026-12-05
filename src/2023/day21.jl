@@ -1,6 +1,6 @@
 using DataStructures
 
-function day21(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day21.txt")))
+function day21(input::String)
     data = map(x -> x[1], reduce(vcat, permutedims.(map(x -> split(x, ""), split(input)))))
     start = findfirst(x -> x == 'S', data)
     M = zeros(Int8, size(data))

@@ -1,6 +1,6 @@
 using Memoize
 
-function day21(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day21.txt")))
+function day21(input::String)
     data = split(rstrip(input), "\n")
     numpad = Dict{Char,Tuple{Int,Int}}(
         'A' => (4, 3),

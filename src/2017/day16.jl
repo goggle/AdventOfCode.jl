@@ -1,4 +1,4 @@
-function day16(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day16.txt")))
+function day16(input::String)
     moves = generate_moves(input)
     a = collect(1:16)
     run!(a, moves)

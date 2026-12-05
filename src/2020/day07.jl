@@ -1,6 +1,6 @@
 using SparseArrays
 
-function day07(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day07.txt")))
+function day07(input::String)
     lookup = Dict{String,Int}()
     for (i, line) in enumerate(split(input, "\n"))
         line == "" && continue

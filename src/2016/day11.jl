@@ -18,7 +18,7 @@ struct State
     items::Vector{Item}
 end
 
-function day11(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day11.txt")))
+function day11(input::String)
     state, indices = parse_input(input)
     [part1(state, indices), part2(state, indices)]
 end

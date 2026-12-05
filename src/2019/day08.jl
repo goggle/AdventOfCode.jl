@@ -1,4 +1,4 @@
-function day08(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day08.txt")))
+function day08(input::String)
     digits = parse.(UInt8, split(strip(input), ""))
     height = 6
     width = 25

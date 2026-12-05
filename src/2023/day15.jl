@@ -1,4 +1,4 @@
-function day15(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day15.txt")))
+function day15(input::String)
     p1 = sum(hash(x) for x ∈ eachsplit(rstrip(input), ","))
     return [p1, part2(input)]
 end

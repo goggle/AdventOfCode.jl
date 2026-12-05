@@ -1,4 +1,4 @@
-function day10(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day10.txt")))
+function day10(input::String)
     sjoltages = sort(parse.(Int, split(input)))
     return [part1(sjoltages), part2(sjoltages)]
 end

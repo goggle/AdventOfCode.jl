@@ -1,4 +1,4 @@
-function day12(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day12.txt")))
+function day12(input::String)
     links = parse_input(input)
     return solve(links)
 end

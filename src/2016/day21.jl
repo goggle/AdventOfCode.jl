@@ -1,4 +1,4 @@
-function day21(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day21.txt")))
+function day21(input::String)
     instructions = parse_input(input)
     p1 = run("abcdefgh", instructions)
     reversed_instructions = reverse_instructions(instructions)

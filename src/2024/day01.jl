@@ -1,4 +1,4 @@
-function day01(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day01.txt")))
+function day01(input::String)
     data = [parse.(Int, x) for x ∈ eachsplit(rstrip(input))]
     left = data[1:2:end]
     right = data[2:2:end]

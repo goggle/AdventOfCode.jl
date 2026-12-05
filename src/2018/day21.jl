@@ -1,7 +1,7 @@
 import ..Day16: addr!, addi!, mulr!, muli!, banr!, bani!, borr!, bori!, setr!, seti!, gtir!, gtri!, gtrr!, eqir!, eqri!, eqrr!
 
 
-function day21(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day21.txt")))
+function day21(input::String)
     ip, instructions = parse_input(input)
     
     # Part 1: Find the lowest non-negative integer value for register 0 that causes

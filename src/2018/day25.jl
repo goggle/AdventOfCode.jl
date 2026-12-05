@@ -1,4 +1,4 @@
-function day25(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day25.txt")))
+function day25(input::String)
     data = [parse.(Int, split(x, ',')) for x ∈ eachsplit(input, "\n", keepempty=false)]
     D = fill(1_000_000, length(data), length(data))
     for i ∈ axes(data, 1)

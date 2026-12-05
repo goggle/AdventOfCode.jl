@@ -4,7 +4,7 @@ struct Node
     children::Vector{AbstractString}
 end
 
-function day07(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day07.txt")))
+function day07(input::String)
     d = parse_input(input)
     p1 = part1(d)
     return [p1, part2(p1, d)]

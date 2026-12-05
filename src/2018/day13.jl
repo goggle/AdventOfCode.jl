@@ -36,7 +36,7 @@ function add_carts(carts, tracks)
     return t
 end
 
-function day13(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day13.txt")))
+function day13(input::String)
     tracks, carts = parse_input(input)
     solve!(carts, tracks)
 end

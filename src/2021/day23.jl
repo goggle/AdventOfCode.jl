@@ -66,7 +66,7 @@ function swap(state::State, i::Integer, room1::Integer, j::Integer, room2::Integ
     return State(state.hallway, new_rooms, state.roomlength)
 end
 
-function day23(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day23.txt")))
+function day23(input::String)
     state = parse_input(input)
     goal_p1 = init_state(repeat([0], 11), [[1, 1], [2, 2], [3, 3], [4, 4]])
     p1 = solve(state, goal_p1, heuristic)

@@ -1,4 +1,4 @@
-function day13(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day13.txt")))
+function day13(input::String)
     favnumber = parse(Int, input)
     return solve(favnumber, 31, 39)
 end

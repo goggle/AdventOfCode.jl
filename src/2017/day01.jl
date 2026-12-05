@@ -1,4 +1,4 @@
-function day01(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day01.txt")))
+function day01(input::String)
     digits = parse.(Int, split(rstrip(input), ""))
     return [part1(digits), part2(digits)]
 end

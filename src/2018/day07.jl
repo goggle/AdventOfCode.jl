@@ -6,7 +6,7 @@ struct Workers
 end
 
 
-function day07(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day07.txt")))
+function day07(input::String)
     data = parse_input(input)
     rules = generate_rules(data)
     p1 = part1!(deepcopy(rules))

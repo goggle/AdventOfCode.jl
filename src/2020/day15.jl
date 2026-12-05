@@ -1,4 +1,4 @@
-function day15(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day15.txt")))
+function day15(input::String)
     numbers = parse.(Int, split(rstrip(input), ","))
     return [solve(numbers, 2020), solve(numbers, 30_000_000)]
 end

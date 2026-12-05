@@ -1,4 +1,4 @@
-function day05(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day05.txt")))
+function day05(input::String)
     rules, numbers = parse_input(input)
     solve(rules, numbers)
 end

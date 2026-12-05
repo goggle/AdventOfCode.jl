@@ -2,7 +2,7 @@ using DataStructures
 
 @enum State clean weakend infected flagged
 
-function day22(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day22.txt")))
+function day22(input::String)
     infections, start = parse_input(input)
     p1 = part1(infections, start)
     p2 = part2(infections, start)

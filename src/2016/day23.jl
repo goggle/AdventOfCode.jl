@@ -1,4 +1,4 @@
-function day23(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day23.txt")))
+function day23(input::String)
     registers, code = parse_and_initialize_registers(input, 7, 0, 0, 0)
     p1 = run!(registers, code)
     registers, code = parse_and_initialize_registers(input, 12, 0, 0, 0)

@@ -1,4 +1,4 @@
-function day19(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day19.txt")))
+function day19(input::String)
     rules, charrules, words = parse_input(input)
     rule = Array{Int,1}()
     for r in rules[0][1]

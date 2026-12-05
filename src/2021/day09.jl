@@ -1,4 +1,4 @@
-function day09(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day09.txt")))
+function day09(input::String)
     heightmap = reduce(vcat, permutedims.(map(x -> parse.(Int, split(x, "")), split(input))))
     p1, locations = part1(heightmap)
     p2 = part2(heightmap, locations)

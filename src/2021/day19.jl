@@ -1,7 +1,7 @@
 using LinearAlgebra
 using StaticArrays
 
-function day19(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day19.txt")))
+function day19(input::String)
     data = parse_input(input)
     rotations = generate_rotations()
     inverse_rotations = [inv(rot) for rot ∈ rotations]

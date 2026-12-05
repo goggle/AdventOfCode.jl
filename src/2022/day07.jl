@@ -5,7 +5,7 @@ struct Tree
     children::Vector{Tree}
 end
 
-function day07(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day07.txt")))
+function day07(input::String)
     tree = parse_input(input)
     p1 = sum_dir_100_000(tree)
     free_space = 70_000_000 - sum_dir(tree)

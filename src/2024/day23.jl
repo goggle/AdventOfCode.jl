@@ -1,4 +1,4 @@
-function day23(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day23.txt")))
+function day23(input::String)
     connections = split.(split(rstrip(input), '\n'), '-')
     network = zeros(Bool, _computer_to_index("zz"), _computer_to_index("zz"))
     for (a, b) ∈ connections

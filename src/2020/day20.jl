@@ -1,4 +1,4 @@
-function day20(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day20.txt")))
+function day20(input::String)
     names, tiles, borders = parse_input(input)
     result = Result(convert(Int, sqrt(length(names))))
     possible_borders = [[op(b) for op in generate_ops()] for b in borders]

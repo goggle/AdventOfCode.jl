@@ -1,4 +1,4 @@
-function day22(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day22.txt")))
+function day22(input::String)
     mapdata, instructions = parse_input(input)
     next_idx = Dict{Int, Matrix{Int}}()
     for k ∈ 0:3

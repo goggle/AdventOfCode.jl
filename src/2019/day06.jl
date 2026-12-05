@@ -4,7 +4,7 @@ struct Node
     parrent::Union{Nothing,Node}
 end
 
-function day06(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day06.txt")))
+function day06(input::String)
     pairs = split.(split(input), ")")
     tree = Node("COM", [], nothing)
     children = [x[2] for x in pairs if x[1] == "COM"]

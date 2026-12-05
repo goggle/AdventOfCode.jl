@@ -1,6 +1,6 @@
 using DataStructures
 
-function day18(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day18.txt")))
+function day18(input::String)
     d = Dict(
         '.' => Int8(0),
         '|' => Int8(1),

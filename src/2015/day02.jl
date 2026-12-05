@@ -1,4 +1,4 @@
-function day02(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day02.txt")))
+function day02(input::String)
     boxdims = [parse.(Int, x) for x in split.(split(input), 'x')]
     return [part1(boxdims), part2(boxdims)]
 end

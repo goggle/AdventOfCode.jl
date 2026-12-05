@@ -1,4 +1,4 @@
-function day24(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day24.txt")))
+function day24(input::String)
     data = map(x -> x[1], reduce(vcat, permutedims.(map(x -> split(x, ""), split(input)))))
 
     # Additional assumption:

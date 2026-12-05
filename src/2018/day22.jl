@@ -1,7 +1,7 @@
 using DataStructures
 using Memoize
 
-function day22(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day22.txt")))
+function day22(input::String)
     depth, (tx, ty) = parse_input(input)
 
     total_risk = 0

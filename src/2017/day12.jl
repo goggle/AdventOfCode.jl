@@ -1,4 +1,4 @@
-function day12(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day12.txt")))
+function day12(input::String)
     groups = generate_groups(input)
     group0 = get_set(groups, 0, Int[])
     return [length(group0), length(groups)]

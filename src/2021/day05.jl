@@ -1,6 +1,6 @@
 using OffsetArrays
 
-function day05(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day05.txt")))
+function day05(input::String)
     starts, ends = parse_input(input)
     return solve(starts, ends)
 end

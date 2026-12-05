@@ -1,6 +1,6 @@
 using DataStructures
 
-function day18(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day18.txt")))
+function day18(input::String)
     instructions = parse_input(input)
     p1 = run_part1(instructions)
     p2 = run_part2(instructions)

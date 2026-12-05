@@ -4,7 +4,7 @@ mutable struct CircularList
     next::Union{CircularList, Nothing}
 end
 
-function day20(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day20.txt")))
+function day20(input::String)
     cl, initial_order, zero = parse_input(input)
     shuffle!(initial_order)
     p1 = get_grove_number(zero, length(initial_order))

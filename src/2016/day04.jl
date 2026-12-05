@@ -1,4 +1,4 @@
-function day04(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day04.txt")))
+function day04(input::String)
     p1, p2 = 0, 0
     for line in split(input)
         if is_real(line)

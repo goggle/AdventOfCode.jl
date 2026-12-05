@@ -1,4 +1,4 @@
-function day10(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day10.txt")))
+function day10(input::String)
     lengths = parse.(UInt8, split(rstrip(input), ","))
     a = collect(0:255)
     run!(lengths; a)

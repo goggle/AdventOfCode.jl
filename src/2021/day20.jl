@@ -1,6 +1,6 @@
 using StaticArrays
 
-function day20(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day20.txt")))
+function day20(input::String)
     lines = split(input)
     algorithm = map(x -> (x == "#" ? true : false), split(lines[1], ""))
     image = map(x -> (x == '#' ? true : false), hcat(reduce.(vcat, lines[2:end])...))' |> collect

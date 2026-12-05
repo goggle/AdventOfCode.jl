@@ -5,7 +5,7 @@ struct Item
     armor::Int
 end
 
-function day21(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day21.txt")))
+function day21(input::String)
     lines = split(rstrip(input), '\n')
     bosshit = parse(Int, split(lines[1])[end])
     bossdamage = parse(Int, split(lines[2])[end])

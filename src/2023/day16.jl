@@ -6,7 +6,7 @@ struct Beam
 end
 
 
-function day16(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day16.txt")))
+function day16(input::String)
     data = map(x -> x[1], reduce(vcat, permutedims.(map(x -> split(x, ""), split(input)))))
     return [traverse_map(data, 1, 0, Int8(0), Int8(1)), part2(data)]
 end

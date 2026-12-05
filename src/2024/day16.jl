@@ -2,7 +2,7 @@ using DataStructures
 
 const DIRS = [(-1, 0), (0, 1), (1, 0), (0, -1)]
 
-function day16(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day16.txt")))
+function day16(input::String)
     data = stack(split(rstrip(input), '\n')) |> permutedims
     passable = data .!= '#'
     startpos = findfirst(==('S'), data)

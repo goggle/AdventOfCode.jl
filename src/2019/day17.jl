@@ -1,4 +1,6 @@
-function day17(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day17.txt")))
+using ..IntCode
+
+function day17(input::String)
     program = parse.(Int, split(input, ','))
 
     view = read_camera!(copy(program))

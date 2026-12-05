@@ -1,4 +1,4 @@
-function day03(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day03.txt")))
+function day03(input::String)
     numbers = parse.(Int, split(rstrip(input)), base = 2)
     gammarate = BitVector()
     i = 0

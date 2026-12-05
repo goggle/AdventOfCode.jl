@@ -1,4 +1,4 @@
-function day06(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day06.txt")))
+function day06(input::String)
     data = stack(split(rstrip(input), '\n'), dims=1)
     H, W = size(data)
     p1, positions = part1(data, H, W)

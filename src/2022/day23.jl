@@ -1,4 +1,4 @@
-function day23(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day23.txt")))
+function day23(input::String)
     lines = split(strip(input), '\n')
     elves = Set{Tuple{Int,Int}}()
     

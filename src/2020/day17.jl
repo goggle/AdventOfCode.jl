@@ -1,6 +1,6 @@
 using OffsetArrays
 
-function day17(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day17.txt")))
+function day17(input::String)
     return [part1(init3d(input)), part2(init4d(input))]
 end
 

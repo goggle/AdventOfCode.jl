@@ -1,4 +1,4 @@
-function day18(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day18.txt")))
+function day18(input::String)
     safetiles = generate_initial_safe_tile_map(input, 40)
     calculate_safe_tiles!(safetiles)
     p1 = sum(safetiles)

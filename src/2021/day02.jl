@@ -1,4 +1,4 @@
-function day02(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day02.txt")))
+function day02(input::String)
     vertical, horizontal, vertical_p2, aim = 0, 0, 0, 0
     for line in split(rstrip(input), '\n')
         dir, x = split(line)

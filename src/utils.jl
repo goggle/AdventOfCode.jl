@@ -1,39 +1,53 @@
 """
-    readInput(path::String)
+Helpers available in every day module (via `using ...Utils`).
 
-Read the input from a file path.
+Names are brought in with a plain `using`, so a day file may still define its own
+function with the same name (e.g. `generate_image` in 2016 day 16).
 """
-function readInput(path::String)
-    open(path, "r") do file
-        read(file, String)
-    end
-end
+module Utils
+
+using Printf
+
+export readInput, generate_image, inputpath
+
+const DATA_DIR = normpath(joinpath(@__DIR__, "..", "data"))
 
 """
-    readInput(year::Integer, day::Integer)
+    inputpath(year, day) -> String
 
-Read the input for the specified year and day.
+Path of the personal puzzle input, `data/YYYY/dayNN.txt`.
+"""
+inputpath(year::Integer, day::Integer) = joinpath(DATA_DIR, string(year), @sprintf("day%02d.txt", day))
+
+"""
+    readInput(path::AbstractString) -> String
+
+Read a puzzle input from a file.
+"""
+readInput(path::AbstractString) = read(path, String)
+
+"""
+    readInput(year, day) -> String
+
+Read the personal puzzle input for `year`/`day` from the `data` submodule.
 """
 function readInput(year::Integer, day::Integer)
-    @assert 2015 <= year <= 2024 "Year must be between 2015 and 2024"
-    @assert 1 <= day <= 25 "Day must be between 1 and 25"
-    
-    # Find the package root directory
-    root_dir = dirname(dirname(pathof(AdventOfCode)))
-    
-    # Construct the absolute path to the data file
-    path = joinpath(root_dir, "data", string(year), @sprintf("day%02d.txt", day))
-    
+    path = inputpath(year, day)
+    isfile(path) || error("""
+        Input file not found: $path
+        Check out the data submodule with `git submodule update --init`, or fetch
+        the input with `AdventOfCode.new_day($year, $day)` (needs ENV["AOC_SESSION"]).""")
     return readInput(path)
 end
 
 """
-    generate_image(image)
+    generate_image(image; toblock='#', toempty='.')
 
-Utility function to decode ASCII art images from problem solutions.
+Render a character matrix (indexed `[x, y]`) as block characters, for puzzles whose
+answer is ASCII art.
 """
 function generate_image(image; toblock='#', toempty='.')
-    block = '\u2588'
+    block = '█'
     empty = ' '
     output = ""
     for i ∈ 1:size(image, 2)
@@ -44,3 +58,5 @@ function generate_image(image; toblock='#', toempty='.')
     end
     return output
 end
+
+end # module Utils

@@ -1,6 +1,6 @@
 using DataStructures
 
-function day17(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day17.txt")))
+function day17(input::String)
     data = map(x -> parse(Int, x[1]), reduce(vcat, permutedims.(map(x -> split(x, ""), split(input)))))
     return [solve_v2(data, 1, 3), solve_v2(data, 4, 10)]
 end

@@ -1,4 +1,6 @@
-function day13(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day13.txt")))
+using ..IntCode
+
+function day13(input::String)
     program = parse.(Int, split(input, ","))
     output = IntCode.run_program!(copy(program), nothing, nothing, nothing)
     part1 = sum(output[3:3:length(output)] .== 2)

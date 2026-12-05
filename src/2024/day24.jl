@@ -1,4 +1,4 @@
-function day24(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day24.txt")))
+function day24(input::String)
     inits, rules = split(input, "\n\n")
     
     state = Dict{String,Int}()

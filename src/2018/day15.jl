@@ -362,7 +362,7 @@ function run_simulation(input::String, elf_attack::Int = 3)
     return outcome, elves_won
 end
 
-function day15(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day15.txt")))
+function day15(input::String)
     # Part 1: Standard battle with attack power 3
     part1 = run_simulation(input)[1]
     

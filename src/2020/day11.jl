@@ -1,4 +1,4 @@
-function day11(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day11.txt")))
+function day11(input::String)
     seats = reduce(vcat, permutedims.(collect.(split(input))))
     return [solve(seats, 4, count_seats_part1), solve(seats, 5, count_seats_part2)]
 end

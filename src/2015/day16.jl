@@ -1,4 +1,4 @@
-function day16(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day16.txt")))
+function day16(input::String)
     data = parse_input(input)
     facts = Dict([
         ("children", 3),

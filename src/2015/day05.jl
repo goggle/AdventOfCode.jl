@@ -1,4 +1,4 @@
-function day05(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day05.txt")))
+function day05(input::String)
     words = split(input)
     return [count(isnice.(words)), count(isnice2.(words))]
 end

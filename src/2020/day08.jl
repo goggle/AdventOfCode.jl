@@ -1,4 +1,4 @@
-function day08(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day08.txt")))
+function day08(input::String)
     instructions = []
     for line in split(input, "\n")
         arr = split(line, " ")

@@ -1,4 +1,4 @@
-function day13(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day13.txt")))
+function day13(input::String)
     grids = parse_input(input)
     p1 = solve(grids, find_vertical, find_horizontal)
     p2 = solve(grids, find_vertical_p2, find_horizontal_p2)

@@ -1,4 +1,4 @@
-function day06(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day06.txt")))
+function day06(input::String)
     times, distances = parse_input(input)
     p1 = solve(times, distances)
     p2 = solve([parse(Int, join(times))], [parse(Int, join(distances))])

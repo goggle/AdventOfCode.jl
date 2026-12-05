@@ -1,6 +1,6 @@
 using Combinatorics
 
-function day17(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day17.txt")))
+function day17(input::String)
     data = parse.(Int, split(input))
     p1, minlength = part1(data, 150)
     p2 = part2(data, 150, minlength)

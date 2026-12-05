@@ -1,4 +1,4 @@
-function day17(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day17.txt")))
+function day17(input::String)
     blocked = Dict{Tuple{Int,Int},Symbol}()
     
     for line in split(input, '\n')

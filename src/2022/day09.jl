@@ -1,4 +1,4 @@
-function day09(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day09.txt")))
+function day09(input::String)
     data = map(x -> (x[1][1], parse(Int, x[2])), split.(eachsplit(rstrip(input), "\n")))
     return [solve(data, 2), solve(data, 10)]
 end

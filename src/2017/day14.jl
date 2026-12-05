@@ -1,6 +1,6 @@
 import ..Day10: part2
 
-function day14(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day14.txt")))
+function day14(input::String)
     grid = build_grid(input)
     p1 = grid |> count
     p2 = part2!(grid)

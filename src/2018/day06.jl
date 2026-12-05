@@ -1,4 +1,4 @@
-function day06(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day06.txt")))
+function day06(input::String)
     coords = [parse.(Int, split(x, ", ")) for x in split(rstrip(input), "\n")]
     xmin = minimum(x[1] for x in coords)
     ymin = minimum(x[2] for x in coords)

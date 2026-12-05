@@ -1,4 +1,4 @@
-function day10(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day10.txt")))
+function day10(input::String)
     data = map(x -> x[1], reduce(vcat, permutedims.(map(x -> split(x, ""), split(input)))))
     spos = findfirst(x -> x == 'S', data)
     data[spos] = 'F'  # Note: This still depends on the users input...

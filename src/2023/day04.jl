@@ -1,4 +1,4 @@
-function day04(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day04.txt")))
+function day04(input::String)
     winning_numbers, my_numbers = parse_input(input)
     p1 = sum(eval_points(length(intersect(w, m))) for (w, m) ∈ zip(winning_numbers, my_numbers))
     return [p1, part2(winning_numbers, my_numbers)]

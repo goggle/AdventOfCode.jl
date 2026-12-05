@@ -1,4 +1,4 @@
-function day06(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day06.txt")))
+function day06(input::String)
     data = parse.(Int, split(rstrip(input), ','))
     lookup = zeros(Int, 8, 256)
     return [sum(grow!(lookup, s, 80) for s in data), sum(grow!(lookup, s, 256) for s in data)]

@@ -1,4 +1,4 @@
-function day01(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day01.txt")))
+function day01(input::String)
     frequencies = parse.(Int, split(input))
     p1 = frequencies |> sum
     seen = Set{Int}(0)

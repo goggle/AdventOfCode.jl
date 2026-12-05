@@ -1,3 +1,5 @@
+using ..IntCode
+
 using OffsetArrays
 
 const opposite_direction = Dict(
@@ -8,7 +10,7 @@ const opposite_direction = Dict(
     4 => 3
 )
 
-function day15(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day15.txt")))
+function day15(input::String)
     program = parse.(Int, split(input, ","))
     grid, pos = explore_map(program)
     flood!(grid, pos[1], pos[2], 0)

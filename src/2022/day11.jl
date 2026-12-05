@@ -12,7 +12,7 @@ end
 
 operation(m::Monkey, old::Int) = isa(m.op2, String) ? m.operator(old, old) : m.operator(old, m.op2)
 
-function day11(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day11.txt")))
+function day11(input::String)
     monkeys = parse_input(input)
     return [part1(monkeys), part2!(monkeys)]
 end

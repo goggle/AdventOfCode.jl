@@ -1,4 +1,4 @@
-function day21(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day21.txt")))
+function day21(input::String)
     rules = parse_input(input)
     image = ['.' '#' '.'; '.' '.' '#'; '#' '#' '#']
     for _ = 1:5

@@ -13,7 +13,7 @@ struct Bot
     radius::Int
 end
 
-function day23(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day23.txt")))
+function day23(input::String)
     bots = parse_input(input)
     max_radius_idx = findmax(map(x -> x.radius, bots))[2]
     p1 = count(

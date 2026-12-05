@@ -1,4 +1,4 @@
-function day01(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day01.txt")))
+function day01(input::String)
     masses = parse.(Int, split(input))
     fuel = masses .÷ 3 .- 2
 

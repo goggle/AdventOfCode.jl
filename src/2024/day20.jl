@@ -1,6 +1,6 @@
 using DataStructures
 
-function day20(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day20.txt")))
+function day20(input::String)
     data = stack(split(rstrip(input), '\n'))
     tte = time_to_end(data)
     return [count_cheats(tte, 100), count_cheats(tte, 100; max_time=20)]

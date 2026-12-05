@@ -1,4 +1,4 @@
-function day08(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day08.txt")))
+function day08(input::String)
     data = stack(split(rstrip(input), '\n'))
     solve(data)
 end

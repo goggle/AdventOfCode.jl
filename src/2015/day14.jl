@@ -1,4 +1,4 @@
-function day14(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day14.txt")))
+function day14(input::String)
     speeds, t1s, t2s = parse_input(input)
     distances = similar(speeds)
     limit = 2503

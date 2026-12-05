@@ -1,7 +1,7 @@
 using StaticArrays
 
 
-function day09(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day09.txt")))
+function day09(input::String)
     blocks = parse_input(input)
     p1 = part1!(deepcopy(blocks))
     p2 = part2!(blocks)

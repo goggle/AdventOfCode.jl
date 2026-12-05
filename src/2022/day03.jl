@@ -1,4 +1,4 @@
-function day03(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day03.txt")))
+function day03(input::String)
     data = split(rstrip(input), "\n")
     citems_p1 = [intersect(s[1:length(s)÷2], s[length(s)÷2+1:end])[1] for s ∈ data]
     citems_p2 = [intersect(data[i:i+2]...)[1] for i ∈ 1:3:length(data)]

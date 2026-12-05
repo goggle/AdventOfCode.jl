@@ -1,4 +1,4 @@
-function day09(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day09.txt")))
+function day09(input::String)
     sequences = [parse.(Int, x) for x ∈ split.(eachsplit(rstrip(input), "\n"), " ")]
     pn = previous_next_value.(sequences)
     return [sum(x -> x[2], pn), sum(x -> x[1], pn)]

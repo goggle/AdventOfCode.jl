@@ -1,6 +1,6 @@
 using MD5
 
-function day04(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day04.txt")))
+function day04(input::String)
     return [solve(rstrip(input), 5), solve(rstrip(input), 6)]
 end
 

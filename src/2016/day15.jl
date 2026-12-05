@@ -1,4 +1,4 @@
-function day15(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day15.txt")))
+function day15(input::String)
     n, positions = parse_input(input)
     a = similar(positions)
     for (i, pos) in enumerate(positions)

@@ -3,7 +3,7 @@ struct Cube
     data::NTuple{6, Int}
 end
 
-function day22(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day22.txt")))
+function day22(input::String)
     cubes = parse_input(input)
     cubelist = Cube[]
     for instruction in cubes

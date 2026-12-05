@@ -1,4 +1,4 @@
-function day19(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day19.txt")))
+function day19(input::String)
     towelpatterns, designs = parse_input(input)
 
     p1, p2 = 0, 0

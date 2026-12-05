@@ -1,6 +1,6 @@
 using DataStructures
 
-function day14(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day14.txt")))
+function day14(input::String)
     walls, maxy = parse_input(input)
     return [solve!(deepcopy(walls), maxy), solve!(walls, maxy; part1 = false)]
 end

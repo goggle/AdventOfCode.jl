@@ -1,4 +1,4 @@
-function day13(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day13.txt")))
+function day13(input::String)
     points, folds = parse_input(input)
     cpoints = copy(points)
     fold!(cpoints, folds[1][1], folds[1][2])

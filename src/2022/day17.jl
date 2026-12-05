@@ -1,4 +1,4 @@
-function day17(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day17.txt")))
+function day17(input::String)
     instructions = rstrip(input)
     shapes = (
         [(0, 0), (0, 1), (0, 2), (0, 3)],           # horizontal line

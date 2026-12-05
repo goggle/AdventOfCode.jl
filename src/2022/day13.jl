@@ -1,4 +1,4 @@
-function day13(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day13.txt")))
+function day13(input::String)
     pairs = parse_input(input)
     p1 = part1(pairs)
     packets = union([p[1] for p ∈ pairs], [p[2] for p ∈ pairs])

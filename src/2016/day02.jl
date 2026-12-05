@@ -1,4 +1,4 @@
-function day02(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day02.txt")))
+function day02(input::String)
     lines = split(rstrip(input))
 
     return [part1(lines), part2(lines)]

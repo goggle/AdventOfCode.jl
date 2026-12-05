@@ -1,4 +1,4 @@
-function day23(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day23.txt")))
+function day23(input::String)
     data = map(x -> x[1], reduce(vcat, permutedims.(map(x -> split(x, ""), split(input)))))
     start = CartesianIndex(1, findfirst(x -> x == '.', data[begin, :]))
     goal = CartesianIndex(size(data, 1), findfirst(x -> x == '.', data[end, :]))

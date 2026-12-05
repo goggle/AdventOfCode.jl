@@ -9,7 +9,7 @@ struct Hand{T <: HandType}
     bid::Int
 end
 
-function day07(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day07.txt")))
+function day07(input::String)
     hands = [Hand{StandardHand}(SVector{5, Int8}([_to_value(c) for c ∈ x[1]]), parse(Int, x[2])) for x ∈ split.(eachsplit(rstrip(input), "\n"), " ")]
     p1 = solve(hands)
     

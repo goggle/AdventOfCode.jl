@@ -1,6 +1,6 @@
 using Combinatorics
 
-function day09(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day09.txt")))
+function day09(input::String)
     names, data = parse_input(input)
     return solve(names, data)
 end

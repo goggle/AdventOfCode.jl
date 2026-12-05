@@ -1,3 +1,5 @@
+using ..IntCode
+
 struct Computer
     task::Union{Task,Nothing}
     input::Union{Channel{Int},Nothing}
@@ -52,7 +54,7 @@ function shutdown(network::Dict{Int,Computer})
     end
 end
 
-function day23(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day23.txt")))
+function day23(input::String)
     program = parse.(Int, split(input, ','))
     return solve(program)
 end

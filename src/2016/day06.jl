@@ -1,4 +1,4 @@
-function day06(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day06.txt")))
+function day06(input::String)
     data = reduce(hcat, collect.(split(input)))
     return solve(data)
 end

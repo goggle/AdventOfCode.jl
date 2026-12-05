@@ -1,6 +1,6 @@
 using DataStructures
 
-function day20(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day20.txt")))
+function day20(input::String)
     data = DefaultDict{Tuple{Int,Int},Char}('#')
     discover_map!(data, Tuple{Int,Int}[], Set{Int}(), input, 0, 0, 2)
     M = _to_matrix(data)

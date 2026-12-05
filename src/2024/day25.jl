@@ -1,4 +1,4 @@
-function day25(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day25.txt")))
+function day25(input::String)
     locks, keys = parse_input(input)
     total = 0
     for lock ∈ locks

@@ -1,4 +1,4 @@
-function day02(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day02.txt")))
+function day02(input::String)
     data = [parse.(Int, split(x)) for x ∈ eachsplit(rstrip(input), "\n")]
     p1 = count(_check_savety(a) for a ∈ data)
     p2 = 0

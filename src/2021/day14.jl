@@ -1,4 +1,4 @@
-function day14(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day14.txt")))
+function day14(input::String)
     sinput = split(rstrip(input), '\n')
     template = sinput[1]
     rules = Dict(map(x -> Pair(strip(x[1]), strip(x[2])[1]), split.(sinput[3:end], "->")))

@@ -1,4 +1,4 @@
-function day19(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day19.txt")))
+function day19(input::String)
     board = map(x -> x[1], reduce(vcat, permutedims.(split.(split(replace(input, " " => '#')), ""))))
     start = findfirst(x -> x == '|', board[1,:])
     current = CartesianIndex(1, start)

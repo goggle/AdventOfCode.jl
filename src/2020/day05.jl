@@ -1,4 +1,4 @@
-function day05(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day05.txt")))
+function day05(input::String)
     seats = [get_seat_id(code) for code in split(input)]
     return [maximum(seats), part2(seats)]
 end

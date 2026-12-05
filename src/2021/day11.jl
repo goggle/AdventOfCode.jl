@@ -1,4 +1,4 @@
-function day11(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day11.txt")))
+function day11(input::String)
     energymap = reduce(vcat, permutedims.(map(x -> parse.(Int, split(x, "")), split(input))))
 
     p1 = 0

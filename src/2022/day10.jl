@@ -1,4 +1,4 @@
-function day10(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day10.txt")))
+function day10(input::String)
     data = map(x -> length(x) == 2 ? (String(x[1]), parse(Int, x[2])) : (String(x[1]), 0), split.(eachsplit(rstrip(input), "\n")))
     d = collect_values(data)
     p1 = sum(d[x] * x for x ∈ (20 + 40 * k for k ∈ 0:5))

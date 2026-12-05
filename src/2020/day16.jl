@@ -1,4 +1,4 @@
-function day16(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day16.txt")))
+function day16(input::String)
     input_sections = split(rstrip(input), "\n\n")
     nrestrictions = count(c->c=='\n', input_sections[1]) + 1
     restrictions = Array{Array{UnitRange,1},1}(undef, nrestrictions)

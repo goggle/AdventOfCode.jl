@@ -41,7 +41,7 @@ function Base.setindex!(n::SnailfishNumber, v::SnailfishNumber, i::Int)
 end
 
 
-function day18(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day18.txt")))
+function day18(input::String)
     snailfish_numbers = parse_input(input)
     p1 = snailfish_numbers |> build_sum |> magnitude
     return [p1, part2(input)]

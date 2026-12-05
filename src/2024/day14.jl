@@ -3,7 +3,7 @@ using StaticArrays
 const WIDTH = 101
 const HEIGHT = 103
 
-function day14(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day14.txt")))
+function day14(input::String)
     data = parse_input(input)
     return [part1(data), part2(data)]
 end

@@ -1,4 +1,4 @@
-function day04(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day04.txt")))
+function day04(input::String)
     low, high = parse.(Int, split(input, "-"))
     !((low >= 100_000) && (high <= 999_999)) && throw(AssertionError("Invalid input range"))
 

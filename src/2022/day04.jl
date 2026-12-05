@@ -1,4 +1,4 @@
-function day04(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day04.txt")))
+function day04(input::String)
     data = map(x -> parse.(Int, x), eachsplit.(eachsplit(input), r"\-|,"))
     return [count(nested(d...) for d ∈ data), count(inter(d...) for d ∈ data)]
 end

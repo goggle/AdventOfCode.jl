@@ -1,4 +1,4 @@
-function day17(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day17.txt")))
+function day17(input::String)
     nsteps = parse(Int, input)
     next = build_circular_list(nsteps, 2017)
     p1 = next[next[findfirst(next .== 2018)]] - 1

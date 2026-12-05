@@ -1,6 +1,6 @@
 using IterTools
 
-function day03(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day03.txt")))
+function day03(input::String)
     reg = r"mul\(([0-9]{1,3}),([0-9]{1,3})\)"
     occurences = findall(reg, input)
     p1 = 0

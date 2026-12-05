@@ -1,4 +1,4 @@
-function day19(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day19.txt")))
+function day19(input::String)
     blueprints = parse_input(input)
 
     p1_results = Vector{Int}(undef, length(blueprints))

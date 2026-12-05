@@ -1,4 +1,4 @@
-function day05(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day05.txt")))
+function day05(input::String)
     crates, instructions = parse_input(input)
     p1 = part1!(deepcopy(crates), instructions)
     p2 = part2!(crates, instructions)

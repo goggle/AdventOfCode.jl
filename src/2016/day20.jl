@@ -1,4 +1,4 @@
-function day20(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day20.txt")))
+function day20(input::String)
     blacklist = UnitRange{Int}[]
     for line in split(rstrip(input), "\n")
         first, second = parse.(Int, split(line, '-'))

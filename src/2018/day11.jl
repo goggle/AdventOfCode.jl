@@ -1,4 +1,4 @@
-function day11(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day11.txt")))
+function day11(input::String)
     serial = parse(Int, input)
     grid = zeros(Int, 300, 300)
     for x = 1:300

@@ -1,6 +1,6 @@
 using JSON3
 
-function day12(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day12.txt")))
+function day12(input::String)
     json = JSON3.read(input)
     return [part1(input), part2(json)]
 end

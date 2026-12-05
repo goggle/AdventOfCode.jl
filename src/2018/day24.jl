@@ -248,7 +248,7 @@ function part2(groups::Vector{Group})
     return last_winning_units
 end
 
-function day24(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day24.txt")))
+function day24(input::String)
     groups = parse_input(input)
     
     p1 = part1(groups)

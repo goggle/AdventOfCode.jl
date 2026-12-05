@@ -4,7 +4,7 @@
     toggle = 3
 end
 
-function day06(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day06.txt")))
+function day06(input::String)
     commands, coordinates = parse_input(input)
     return [part1(commands, coordinates), part2(commands, coordinates)]
 end

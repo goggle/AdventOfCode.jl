@@ -1,4 +1,4 @@
-function day03(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day03.txt")))
+function day03(input::String)
     input = lstrip.(split(rstrip(input), "\n"))
     p1 = 0
     for line in input

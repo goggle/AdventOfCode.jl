@@ -1,4 +1,4 @@
-function day08(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day08.txt")))
+function day08(input::String)
     signals, outputs = parse_input(input)
     p1 = count(out -> mapreduce(i -> mod(out >> i, 2), +, 0:7) ∈ (2, 3, 4, 7), Iterators.flatten(outputs))
     p2 = part2(signals, outputs)

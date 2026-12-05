@@ -1,4 +1,4 @@
-function day08(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day08.txt")))
+function day08(input::String)
     data = parse.(Int, split(input))
     p1 = sum_metadata(data, 1, Vector{Int}(), Vector{Int}())[1]
     p2 = sum_tree(data, 1, Vector{Int}(), Vector{Int}())[1]

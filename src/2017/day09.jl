@@ -1,4 +1,4 @@
-function day09(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day09.txt")))
+function day09(input::String)
     cleaned_input, part2 = clean_garbage(rstrip(input))
     return [part1(cleaned_input), part2]
 end

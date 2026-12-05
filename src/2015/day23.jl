@@ -55,7 +55,7 @@ function execute!(registers::Array{Int,1}, counter::Int, instruction::JumpIfOne)
     return counter + 1
 end
 
-function day23(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day23.txt")))
+function day23(input::String)
     instructions = parse_input(input)
     return [run!([0, 0], instructions), run!([1, 0], instructions)]
 

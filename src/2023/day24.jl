@@ -7,7 +7,7 @@ end
 
 eval_at(h::Line, t::Number) = h.p + t * h.v
 
-function day24(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day24.txt")))
+function day24(input::String)
     hailstones = parse_input(input)
     return [part1(hailstones), part2(hailstones)]
 end

@@ -2,7 +2,7 @@ using DataStructures
 using Random
 
 
-function day25(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day25.txt")))
+function day25(input::String)
     graph, total_size = parse_input(input)
     solve(graph, total_size)
 end

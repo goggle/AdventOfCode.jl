@@ -1,6 +1,8 @@
+using ..IntCode
+
 using Combinatorics
 
-function day07(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day07.txt")))
+function day07(input::String)
     program = parse.(Int, split(input, ","))
 
     maxOut1 = maximum(run_amplifiers(copy(program), phases, 0) for phases in permutations([0, 1, 2, 3, 4]))

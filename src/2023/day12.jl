@@ -1,7 +1,7 @@
 using Memoize
 
 
-function day12(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day12.txt")))
+function day12(input::String)
     patterngroups = parse_input(input)
     p1 = sum(count_combinations(p, g) for (p, g) ∈ patterngroups)
     return [p1, part2(patterngroups)]

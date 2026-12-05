@@ -1,6 +1,6 @@
 using OrderedCollections
 
-function day21(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day21.txt")))
+function day21(input::String)
     ingredients, allergens, ingredients_by_line = parse_input(input)
     p1, p2 = solve(ingredients, allergens, ingredients_by_line)
     return [p1, p2]

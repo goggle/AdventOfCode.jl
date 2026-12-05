@@ -4,7 +4,7 @@ struct Claim
     vrange::UnitRange{Int}
 end
 
-function day03(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day03.txt")))
+function day03(input::String)
     claims = parse_input(input)
     return [part1(claims), part2(claims)]
 end

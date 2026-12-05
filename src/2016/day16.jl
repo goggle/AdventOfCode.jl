@@ -1,4 +1,4 @@
-function day16(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day16.txt")))
+function day16(input::String)
     input = rstrip(input)
     a = BitArray(undef, length(input))
     for (i, ch) in enumerate(input)

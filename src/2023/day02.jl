@@ -1,4 +1,4 @@
-function day02(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day02.txt")))
+function day02(input::String)
     data = parse_input(input)
     p2 = sum(prod(maximum(x -> x[i], v) for i ∈ 1:3) for v ∈ values(data))
     return [part1(data), p2]

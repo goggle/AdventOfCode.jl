@@ -1,6 +1,6 @@
 using DataStructures
 
-function day15(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day15.txt")))
+function day15(input::String)
     riskmap = reduce(vcat, permutedims.(map(x -> parse.(Int8, split(x, "")), split(input))))
     p1 = solve(riskmap)
     tmp = vcat((mod1.(riskmap .+ Int8(i), Int8(9)) for i ∈ 0:4)...)

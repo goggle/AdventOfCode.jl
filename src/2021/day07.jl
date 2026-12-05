@@ -1,4 +1,4 @@
-function day07(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day07.txt")))
+function day07(input::String)
     positions = parse.(Int, split(input, ','))
     return [minimum(cost(positions, pos, part) for pos ∈ minimum(positions):maximum(positions)) for part in (costp1, costp2)]
 end

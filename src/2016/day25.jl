@@ -1,4 +1,4 @@
-function day25(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day25.txt")))
+function day25(input::String)
     # Find the smallest positive a that produces 0, 1, 0, 1, ...
     a = 1
     while true

@@ -1,4 +1,4 @@
-function day17(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day17.txt")))
+function day17(input::String)
     m = match(r"x=(-?\d+)\.\.(-?\d+)\s*,\s*y=(-?\d+)\.\.(-?\d+)", input)
     target = parse.(Int, m.captures)
     part1(target)

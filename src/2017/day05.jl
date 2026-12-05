@@ -1,4 +1,4 @@
-function day05(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day05.txt")))
+function day05(input::String)
     offsets = parse.(Int, split(input))
     return [part1!(copy(offsets)), part2!(offsets)]
 end

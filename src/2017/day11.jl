@@ -1,4 +1,4 @@
-function day11(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day11.txt")))
+function day11(input::String)
     instructions = split(rstrip(input), ",")
     coords = [0, 0, 0]
     part2 = 0

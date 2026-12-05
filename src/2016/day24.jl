@@ -2,7 +2,7 @@ using Combinatorics
 using OffsetArrays
 
 Base.adjoint(c::Char) = c
-function day24(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day24.txt")))
+function day24(input::String)
     maze = vcat([x' for x in collect.(split(rstrip(input)))]...)
     distances = calculate_distance_matrix(maze)
     p1 = shortest_distance(distances)

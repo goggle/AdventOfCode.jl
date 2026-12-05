@@ -1,4 +1,4 @@
-function day03(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day03.txt")))
+function day03(input::String)
     wires = split.(split(input), ",")
     paths = [Array{Tuple{UnitRange{Int},UnitRange{Int}},1}(undef, length(wire)) for wire in wires]
     corners = [Array{Tuple{Int,Int},1}(undef, length(wire) + 1) for wire in wires]

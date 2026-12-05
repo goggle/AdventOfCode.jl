@@ -1,6 +1,6 @@
 using DataStructures
 
-function day16(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day16.txt")))
+function day16(input::String)
     valves, flows, startidx = parse_input(input)
     walking_dists = walking_distances(valves)
     positive_flow_mask = flows .> 0

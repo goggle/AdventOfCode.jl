@@ -1,4 +1,4 @@
-function day24(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day24.txt")))
+function day24(input::String)
     layout = parse_input(input)
     p1 = part1(layout)
     p2 = part2(layout)

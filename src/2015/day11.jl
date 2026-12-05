@@ -1,4 +1,4 @@
-function day11(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day11.txt")))
+function day11(input::String)
     part1 = find_next(input)
     part2 = find_next(part1)
     return [part1, part2]

@@ -5,7 +5,7 @@ struct Key
     keys::Array{Char,1}
 end
 
-function day18(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day18.txt")))
+function day18(input::String)
     maze = parse_input(input)
     p1 = part1(maze)
 

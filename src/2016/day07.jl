@@ -1,4 +1,4 @@
-function day07(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day07.txt")))
+function day07(input::String)
     p1, p2 = 0, 0
     for line in split(input)
         if supports_tls(line)

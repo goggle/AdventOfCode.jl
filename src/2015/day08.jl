@@ -1,4 +1,4 @@
-function day08(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day08.txt")))
+function day08(input::String)
     code, memory = count_code_and_memory(input)
     enc = encode(input)
     return [code - memory, enc - code]

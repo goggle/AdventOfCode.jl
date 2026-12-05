@@ -1,4 +1,4 @@
-function day18(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day18.txt")))
+function day18(input::String)
     data = [parse.(Int, split(x, ",")) for x ∈ eachsplit(rstrip(input), "\n")]
     p1 = reachable(data, 1024)[2]
     p2 = part2(data)

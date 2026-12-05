@@ -1,6 +1,6 @@
 using Combinatorics
 
-function day24(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day24.txt")))
+function day24(input::String)
     weights = parse.(Int, split(rstrip(input), "\n"))
     return [solve(weights, 3), solve(weights, 4)]
 end

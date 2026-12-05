@@ -1,6 +1,6 @@
 using Primes
 
-function day23(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day23.txt")))
+function day23(input::String)
     instructions = parse_input(input)
     p1 = part1(instructions)
     return [p1, part2()]

@@ -1,4 +1,4 @@
-function day17(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day17.txt")))
+function day17(input::String)
     registers, instructions = parse_input(input)
     out = run_program!(copy(registers), copy(instructions))
     p1 = join(out, ",")

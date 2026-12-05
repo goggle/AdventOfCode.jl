@@ -63,7 +63,7 @@ const SPELLS = [
     Recharge(229, 0, 0, 5)
 ]
 
-function day22(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day22.txt")))
+function day22(input::String)
     bosshitpoints, bossdamage = parse_input(input)
     [part1(bosshitpoints, bossdamage), part2(bosshitpoints, bossdamage)]
 end

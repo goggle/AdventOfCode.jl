@@ -1,4 +1,4 @@
-function day15(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day15.txt")))
+function day15(input::String)
     sensors, beacons = parse_input(input)
     return [part1(sensors, beacons; y = 2_000_000), part2(sensors, beacons)]
 end

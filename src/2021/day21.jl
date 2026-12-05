@@ -1,6 +1,6 @@
 using StaticArrays
 
-function day21(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day21.txt")))
+function day21(input::String)
     positions = parse.(Int, map(x -> x[end], split.(split(rstrip(input), "\n"))))
     return [part1(positions), part2(positions)]
 end

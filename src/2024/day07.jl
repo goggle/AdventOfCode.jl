@@ -1,4 +1,4 @@
-function day07(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day07.txt")))
+function day07(input::String)
     test_values, numbers, concat_factors = parse_input(input)
     return solve(test_values, numbers, concat_factors)
 end

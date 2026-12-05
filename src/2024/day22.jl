@@ -1,4 +1,4 @@
-function day22(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day22.txt")))
+function day22(input::String)
     secrets = parse.(Int, split(rstrip(input), '\n'))
     p1 = 0
 

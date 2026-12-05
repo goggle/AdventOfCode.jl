@@ -1,4 +1,4 @@
-function day16(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day16.txt")))
+function day16(input::String)
     before, middle, after, code = parse_input(input)
     p1 = part1(before, middle, after)
     translation = translate(before, middle, after)

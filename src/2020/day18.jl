@@ -1,4 +1,4 @@
-function day18(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day18.txt")))
+function day18(input::String)
     sinput = split(rstrip(input), "\n")
     tokens = tokenize.(sinput)
     return [evaluate.(tokens) |> sum, evaluate.(tokens; plusfirst = true) |> sum]

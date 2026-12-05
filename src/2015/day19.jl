@@ -1,4 +1,4 @@
-function day19(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day19.txt")))
+function day19(input::String)
     sequence, translations = parse_input(input)
     tokens = tokenize(sequence)
     return [part1(tokens, translations), part2(sequence)]

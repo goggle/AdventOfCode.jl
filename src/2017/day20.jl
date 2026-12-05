@@ -1,6 +1,6 @@
 using StaticArrays
 
-function day20(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day20.txt")))
+function day20(input::String)
     p, v, a = parse_input(input)
     # return input
     p1 = part1(p, v, a)

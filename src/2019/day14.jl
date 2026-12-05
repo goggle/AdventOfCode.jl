@@ -3,7 +3,7 @@ struct Reaction
     recipe::Array{Pair{String,Int},1}
 end
 
-function day14(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day14.txt")))
+function day14(input::String)
     recipes = _parseInput(input)
     ingredients = _empty_ingredient_dict(recipes, 1)
     nORE = _amount_of_ore!(ingredients, recipes)

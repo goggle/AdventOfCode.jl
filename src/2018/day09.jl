@@ -1,6 +1,6 @@
 using CircularList
 
-function day09(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day09.txt")))
+function day09(input::String)
     nplayers, last = parse_input(input)
     p1 = solve(nplayers, last)
     p2 = solve(nplayers, last * 100)

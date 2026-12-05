@@ -1,6 +1,8 @@
+using ..IntCode
+
 using Combinatorics
 
-function day25(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day25.txt")))
+function day25(input::String)
     program = parse.(Int, split(input, ","))
     return solve(program)
 end

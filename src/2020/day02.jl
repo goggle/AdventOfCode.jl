@@ -1,4 +1,4 @@
-function day02(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day02.txt")))
+function day02(input::String)
     part1, part2 = 0, 0
     for line in split(input, "\n")
         m = match(r"(\d+)-(\d+)\s+(.):\s+(.+)", line)

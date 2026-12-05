@@ -1,4 +1,6 @@
-function day05(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day05.txt")))
+using ..IntCode
+
+function day05(input::String)
     data = parse.(Int, split(input, ","))
 
     c1 = Channel{Int}(2)

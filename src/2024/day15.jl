@@ -1,4 +1,4 @@
-function day15(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day15.txt")))
+function day15(input::String)
     world, instructions = parse_input(input)
     world_p1 = copy(world)
     execute_instructions!(world_p1, instructions)

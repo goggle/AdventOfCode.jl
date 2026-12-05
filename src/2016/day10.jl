@@ -5,7 +5,7 @@ mutable struct Bot
     high::Base.RefValue{Vector{Int}}
 end
 
-function day10(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day10.txt")))
+function day10(input::String)
     botnumbers = Set{Int}()
     outputnumbers = Set{Int}()
     botoccurences = findall(r"bot\s+(\d+)", input)

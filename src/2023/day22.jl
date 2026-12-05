@@ -5,7 +5,7 @@ struct Brick
     d::Tuple{Int,Int,Int}
 end
 
-function day22(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day22.txt")))
+function day22(input::String)
     data = parse_input(input)
     solids, _ = simulate_fall(data)
     p1, no_effect = part1(solids)

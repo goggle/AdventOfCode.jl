@@ -6,7 +6,7 @@ struct Node
     available::Int
 end
 
-function day22(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day22.txt")))
+function day22(input::String)
     nodes = Node[]
     r = r"/dev/grid/node-x(\d+)-y(\d+)\s+(\d+)T\s+(\d+)T\s+(\d+)T.*"
     for line in split(rstrip(input), '\n')

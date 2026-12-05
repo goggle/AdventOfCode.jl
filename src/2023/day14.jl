@@ -1,4 +1,4 @@
-function day14(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day14.txt")))
+function day14(input::String)
     data = map(x -> x[1], reduce(vcat, permutedims.(map(x -> split(x, ""), split(input)))))
 
     # Precompute the positions of the cube-shaped rockes, so that it must

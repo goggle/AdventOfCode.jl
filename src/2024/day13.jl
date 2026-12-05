@@ -1,6 +1,6 @@
 using LinearAlgebra
 
-function day13(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "2024", "day13.txt")))
+function day13(input::String)
     data = parse_input(input)
     solve(data)
 end

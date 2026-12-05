@@ -1,3 +1,5 @@
+using ..IntCode
+
 struct Panel
     position::CartesianIndex
     color::UInt8
@@ -10,7 +12,7 @@ const directions = Dict(
     3 => (0, 1)    # up
 )
 
-function day11(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day11.txt")))
+function day11(input::String)
     program = parse.(Int, split(input, ","))
 
     path = run_painting_robot(program, 0)

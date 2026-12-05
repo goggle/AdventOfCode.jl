@@ -1,100 +1,113 @@
+"""
+    AdventOfCode
+
+Solutions for [Advent of Code](https://adventofcode.com/), all years in one package.
+
+Years and days are discovered automatically from the files in `src/`:
+
+    src/YYYY/dayNN.jl   →   AOCYYYY.DayNN (module)  and  AOCYYYY.dayNN(input) (exported)
+
+Any other `.jl` file in a year directory (e.g. `src/2019/intcode.jl`) is a shared
+helper. It is included once into the year module, before the days, so day files can
+pick it up with `using ..HelperModule`.
+
+Use [`new_day`](@ref) to scaffold a new puzzle.
+"""
 module AdventOfCode
 
-using BenchmarkTools
 using Printf
 
-# Load utility functions
-include(joinpath(@__DIR__, "utils.jl"))
+export readInput, generate_image
+export solve, benchmark, benchmark_table, to_markdown_table, new_day
 
-# Years we have solutions for
-const YEARS = 2015:2024
-const DAYS_PER_YEAR = 1:25
+include("utils.jl")
+using .Utils
 
-# Include year-specific modules
-for year in YEARS
-    include(joinpath(@__DIR__, "years", "AOC$year.jl"))
-end
+# --------------------------------------------------------------------------
+# Discovery of years and days
+# --------------------------------------------------------------------------
 
-# Export each yearly module
-for year in YEARS
-    @eval begin
-        import .$(Symbol("AOC$year"))
-        export $(Symbol("AOC$year"))
-    end
-end
+const SRC_DIR = @__DIR__
+const DAY_FILE = r"^day(\d{2})\.jl$"
 
-# Convenience function to run a specific day from a specific year
-function run(year::Int, day::Int; input=nothing)
-    @assert year in YEARS "Year $year not available"
-    @assert day in DAYS_PER_YEAR "Day $day not available"
-    
-    yearmod = getproperty(AdventOfCode, Symbol("AOC$year"))
-    day_fn = getproperty(yearmod, Symbol("day$(lpad(day, 2, "0"))"))
-    
-    if isnothing(input)
-        input = readInput(year, day)
-    end
-    
-    return day_fn(input)
-end
+# Adding a new year directory invalidates the precompile cache.
+include_dependency(SRC_DIR)
 
-# Benchmark a specific day
-function benchmark(year::Int, day::Int)
-    @assert year in YEARS "Year $year not available"
-    @assert day in DAYS_PER_YEAR "Day $day not available"
-    
-    yearmod = getproperty(AdventOfCode, Symbol("AOC$year"))
-    day_fn = getproperty(yearmod, Symbol("day$(lpad(day, 2, "0"))"))
-    
-    input = readInput(year, day)
-    result = @benchmark $day_fn($input)
-    
-    return (year=year, day=day, time=time(result), memory=memory(result))
-end
+_isyeardir(name) = occursin(r"^\d{4}$", name) && isdir(joinpath(SRC_DIR, name))
 
-# Benchmark all days for a specific year
-function benchmark(year::Int)
-    @assert year in YEARS "Year $year not available"
-    
-    results = []
-    for day in DAYS_PER_YEAR
-        try
-            push!(results, benchmark(year, day))
-        catch e
-            @warn "Failed to benchmark year $year day $day: $e"
+"""Years that have a directory in `src/`."""
+const YEARS = sort!([parse(Int, d) for d in readdir(SRC_DIR) if _isyeardir(d)])
+
+"""Days with a solution file, per year (`DAYS[2019] == 1:25`, ...)."""
+const DAYS = Dict(
+    year => sort!([parse(Int, m[1]) for m in
+                   (match(DAY_FILE, f) for f in readdir(joinpath(SRC_DIR, string(year))))
+                   if m !== nothing])
+    for year in YEARS)
+
+function _year_module_expr(year::Int)
+    ydir = joinpath(SRC_DIR, string(year))
+    # Adding/removing a file in the year directory invalidates the precompile cache.
+    include_dependency(ydir)
+
+    stmts = Any[:(using ..Utils)]
+
+    # Shared helpers (every non-day file), included once at year level.
+    for f in sort(readdir(ydir))
+        if endswith(f, ".jl") && !occursin(DAY_FILE, f)
+            push!(stmts, :(include($(joinpath(ydir, f)))))
         end
     end
-    
-    return results
-end
 
-# Benchmark all solved problems
-function benchmark()
-    results = []
-    for year in YEARS
-        year_results = benchmark(year)
-        append!(results, year_results)
+    # One module per day plus an exported convenience wrapper that defaults to
+    # the personal puzzle input from the `data` submodule.
+    for day in DAYS[year]
+        dd = lpad(day, 2, '0')
+        M = Symbol("Day", dd)
+        f = Symbol("day", dd)
+        file = joinpath(ydir, "day$dd.jl")
+        push!(stmts, Expr(:module, true, M, Expr(:block,
+            :(using ...Utils),
+            :(include($file)))))
+        push!(stmts, :($f(input::AbstractString = readInput($year, $day)) = $M.$f(String(input))))
+        push!(stmts, :(export $f))
     end
-    
-    return results
+
+    return Expr(:module, true, Symbol("AOC", year), Expr(:block, stmts...))
 end
 
-# Convert benchmark results to markdown table
-function to_markdown_table(bresults)
-    header = "| Year | Day | Time | Allocated memory |\n" *
-             "|-----:|----:|-----:|-----------------:|"
-    lines = [header]
-    for r in bresults
-        y = r.year
-        d = r.day
-        t = BenchmarkTools.prettytime(r.time)
-        m = BenchmarkTools.prettymemory(r.memory)
-        push!(lines, "| $y | $d | $t | $m |")
-    end
-    return join(lines, "\n")
+for year in YEARS
+    Core.eval(@__MODULE__, _year_module_expr(year))
+    mod = Symbol("AOC", year)
+    @eval export $mod
 end
 
-# Re-export utility functions 
-export readInput, generate_image, run, benchmark, to_markdown_table
+"""
+    yearmodule(year) -> Module
+
+Return the module `AOC<year>`.
+"""
+function yearmodule(year::Integer)
+    year in YEARS || throw(ArgumentError("no solutions for year $year (available: $(join(YEARS, ", ")))"))
+    return getfield(@__MODULE__, Symbol("AOC", year))
+end
+
+function _dayfunction(year::Integer, day::Integer)
+    ymod = yearmodule(year)
+    day in DAYS[year] || throw(ArgumentError("no solution for $year day $day"))
+    return getfield(ymod, Symbol("day", lpad(day, 2, '0')))
+end
+
+"""
+    solve(year, day; input = readInput(year, day))
+
+Run the solution for `year`/`day` and return its result (usually `[part1, part2]`).
+"""
+function solve(year::Integer, day::Integer; input::AbstractString = readInput(year, day))
+    return _dayfunction(year, day)(input)
+end
+
+include("benchmark.jl")
+include("scaffold.jl")
 
 end # module AdventOfCode

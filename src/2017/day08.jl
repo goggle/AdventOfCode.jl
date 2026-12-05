@@ -7,7 +7,7 @@ struct Instruction
     compval::Int
 end
 
-function day08(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day08.txt")))
+function day08(input::String)
     registers, instructions = parse_input(input)
     return solve(registers, instructions)
 end

@@ -1,4 +1,4 @@
-function day12(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day12.txt")))
+function day12(input::String)
     stripChar = (s, r) -> replace(s, Regex("[$r]") => "")
     coordStringList = split(stripChar(input, "<>=xyz,"))
     length(coordStringList) % 3 == 0 || throw(AssertionError("Invalid input"))

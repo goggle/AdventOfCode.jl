@@ -1,6 +1,6 @@
 using DataStructures
 
-function day02(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day02.txt")))
+function day02(input::String)
     lines = split(rstrip(input), "\n")
     twos = threes = 0
     for line ∈ lines

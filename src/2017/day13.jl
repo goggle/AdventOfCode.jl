@@ -1,4 +1,4 @@
-function day13(input::String = readInput(joinpath(@__DIR__, "..", "..", "data", "day13.txt")))
+function day13(input::String)
     sp = split.(split(rstrip(input), "\n"), ":")
     layers = [parse(Int, x[1]) for x in sp]
     ranges = [parse(Int, x[2]) for x in sp]
