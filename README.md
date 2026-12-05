@@ -86,9 +86,11 @@ git submodule update --remote data   # move data/ to the newest commit of its ma
 Tip: `git config --global submodule.recurse true` makes `pull`, `switch` etc. update
 submodules automatically.
 
-**CI:** the GitHub Actions workflow checks out the submodule with a token. The
-repository secret `ACCESS_TOKEN` must be a personal access token that can read
-`goggle/advent-of-code-input`.
+**CI:** GitHub Actions checks out the submodule over SSH with a read-only
+[deploy key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys#deploy-keys):
+the public key is a deploy key of `goggle/advent-of-code-input`, the private key is
+the secret `DATA_DEPLOY_KEY` of this repository. Without the secret (e.g. pull
+requests from forks), CI still runs but skips the tests that need input data.
 
 
 ## Usage
