@@ -1,0 +1,47 @@
+# Advent of Code 2021
+
+My solutions for [Advent of Code 2021](https://adventofcode.com/2021/), part of
+[AdventOfCode.jl](../../README.md).
+
+Run a day with `AOC2021.dayNN()` (e.g. `AOC2021.day01()`) after `using AdventOfCode`.
+
+## Overview
+
+| Day | Problem | Time | Allocated memory | Source |
+|----:|:-------:|-----:|-----------------:|:------:|
+| 1 | [:white_check_mark:](https://adventofcode.com/2021/day/1) | 229.536 μs | 280.36 KiB | [:white_check_mark:](day01.jl) |
+| 2 | [:white_check_mark:](https://adventofcode.com/2021/day/2) | 381.073 μs | 330.58 KiB | [:white_check_mark:](day02.jl) |
+| 3 | [:white_check_mark:](https://adventofcode.com/2021/day/3) | 282.606 μs | 280.73 KiB | [:white_check_mark:](day03.jl) |
+| 4 | [:white_check_mark:](https://adventofcode.com/2021/day/4) | 4.765 ms | 5.50 MiB | [:white_check_mark:](day04.jl) |
+| 5 | [:white_check_mark:](https://adventofcode.com/2021/day/5) | 1.290 ms | 2.09 MiB | [:white_check_mark:](day05.jl) |
+| 6 | [:white_check_mark:](https://adventofcode.com/2021/day/6) | 35.866 μs | 40.83 KiB | [:white_check_mark:](day06.jl) |
+| 7 | [:white_check_mark:](https://adventofcode.com/2021/day/7) | 1.536 ms | 73.33 KiB | [:white_check_mark:](day07.jl) |
+| 8 | [:white_check_mark:](https://adventofcode.com/2021/day/8) | 1.526 ms | 1.20 MiB | [:white_check_mark:](day08.jl) |
+| 9 | [:white_check_mark:](https://adventofcode.com/2021/day/9) | 3.343 ms | 2.57 MiB | [:white_check_mark:](day09.jl) |
+| 10 | [:white_check_mark:](https://adventofcode.com/2021/day/10) | 208.374 μs | 35.25 KiB | [:white_check_mark:](day10.jl) |
+| 11 | [:white_check_mark:](https://adventofcode.com/2021/day/11) | 1.267 ms | 617.28 KiB | [:white_check_mark:](day11.jl) |
+| 12 | [:white_check_mark:](https://adventofcode.com/2021/day/12) | 16.309 ms | 1.51 MiB | [:white_check_mark:](day12.jl) |
+| 13 | [:white_check_mark:](https://adventofcode.com/2021/day/13) | 1.091 ms | 1.02 MiB | [:white_check_mark:](day13.jl) |
+| 14 | [:white_check_mark:](https://adventofcode.com/2021/day/14) | 2.242 ms | 2.01 MiB | [:white_check_mark:](day14.jl) |
+| 15 | [:white_check_mark:](https://adventofcode.com/2021/day/15) | 92.165 ms | 11.78 MiB | [:white_check_mark:](day15.jl) |
+| 16 | [:white_check_mark:](https://adventofcode.com/2021/day/16) | 737.630 μs | 938.31 KiB | [:white_check_mark:](day16.jl) |
+| 17 | [:white_check_mark:](https://adventofcode.com/2021/day/17) | 1.069 ms | 364.98 KiB | [:white_check_mark:](day17.jl) |
+| 18 | [:white_check_mark:](https://adventofcode.com/2021/day/18) | 167.326 ms | 73.21 MiB | [:white_check_mark:](day18.jl) |
+| 19 | [:white_check_mark:](https://adventofcode.com/2021/day/19) | 87.311 ms | 152.01 MiB | [:white_check_mark:](day19.jl) |
+| 20 | [:white_check_mark:](https://adventofcode.com/2021/day/20) | 83.659 ms | 95.07 MiB | [:white_check_mark:](day20.jl) |
+| 21 | [:white_check_mark:](https://adventofcode.com/2021/day/21) | 10.961 ms | 4.56 MiB | [:white_check_mark:](day21.jl) |
+| 22 | [:white_check_mark:](https://adventofcode.com/2021/day/22) | 51.400 ms | 17.66 MiB | [:white_check_mark:](day22.jl) |
+| 23 | [:white_check_mark:](https://adventofcode.com/2021/day/23) | 145.446 ms | 44.15 MiB | [:white_check_mark:](day23.jl) |
+| 24 | [:white_check_mark:](https://adventofcode.com/2021/day/24) | 2.247 ms | 160.56 KiB | [:white_check_mark:](day24.jl) |
+| 25 | [:white_check_mark:](https://adventofcode.com/2021/day/25) | 32.100 ms | 49.86 MiB | [:white_check_mark:](day25.jl) |
+
+
+The benchmarks (`@btime`, personal input) were measured on this machine:
+```
+Platform Info:
+  OS: Linux (x86_64-pc-linux-gnu)
+  CPU: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz
+  WORD_SIZE: 64
+  LIBM: libopenlibm
+  LLVM: libLLVM-13.0.0 (ORCJIT, skylake)
+```
