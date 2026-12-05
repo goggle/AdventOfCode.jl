@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - '1.11'
+          - '1.12'   # minimum supported version (Project.toml)
           - '1'
           - 'nightly'
         os:

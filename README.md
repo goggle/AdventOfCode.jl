@@ -95,7 +95,7 @@ requests from forks), CI still runs but skips the tests that need input data.
 
 ## Usage
 
-Requires Julia 1.11 or newer.
+Requires Julia 1.12 or newer.
 
 ```sh
 cd AdventOfCode.jl
