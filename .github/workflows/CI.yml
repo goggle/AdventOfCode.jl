@@ -28,7 +28,7 @@ jobs:
           - x64
     steps:
       # This repository is public: check it out with the default token.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The inputs live in a private repository (submodule `data`, SSH URL).
       # DATA_DEPLOY_KEY is the private half of a read-only deploy key on that repo.
       - name: Check out input data
@@ -45,10 +45,10 @@ jobs:
           ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
           GIT_SSH_COMMAND="ssh -i ~/.ssh/data_deploy_key -o IdentitiesOnly=yes" \
             git submodule update --init --depth 1 data
-      - uses: julia-actions/setup-julia@v2
+      - uses: julia-actions/setup-julia@v3
         with:
           version: ${{ matrix.version }}
           arch: ${{ matrix.arch }}
-      - uses: julia-actions/cache@v2
+      - uses: julia-actions/cache@v3
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1

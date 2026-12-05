@@ -10,10 +10,10 @@ function solve_v2(data::Matrix{Int}, smin::Int, smax::Int)
     pq = PriorityQueue{Tuple{Int,Int,Int},Int}()
     cost = typemax(Int16) * ones(Int16, size(data)..., 2)
     cost[1,1,:] .= 0
-    enqueue!(pq, (1, 1, 1), 0)
-    enqueue!(pq, (1, 1, 2), 0)
+    push!(pq, (1, 1, 1) => 0)
+    push!(pq, (1, 1, 2) => 0)
     while !isempty(pq)
-        x, y, direction = dequeue!(pq)
+        x, y, direction = popfirst!(pq).first
         if x == xend && y == yend
             return Int(min(cost[xend,yend,1], cost[xend,yend,2]))
         end

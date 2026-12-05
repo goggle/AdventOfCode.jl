@@ -86,13 +86,13 @@ end
 function solve(bosshitpoints::Int, bossdamage::Int, hard_mode::Bool)
     state = GameState(50, 0, 500, bosshitpoints, bossdamage, 0, 0, 0, 0)
     pq = PriorityQueue{Tuple{Int,Int,GameState},Int}()
-    enqueue!(pq, (1, 0, state) => 0)
+    push!(pq, (1, 0, state) => 0)
     visited = Dict{Tuple{Int,Int,Int,Int,Int,Int},Int}()
     best_mana = typemax(Int)
     state_id = 1
     
     while !isempty(pq)
-        _, mana_spent, current = dequeue!(pq)
+        _, mana_spent, current = popfirst!(pq).first
         mana_spent >= best_mana && continue
         
         next, status = apply_effects(current, true, hard_mode)
@@ -135,7 +135,7 @@ function solve(bosshitpoints::Int, bossdamage::Int, hard_mode::Bool)
             if !haskey(visited, state_key) || visited[state_key] > after_boss.mana_spent
                 visited[state_key] = after_boss.mana_spent
                 state_id += 1
-                enqueue!(pq, (state_id, after_boss.mana_spent, after_boss) => after_boss.mana_spent)
+                push!(pq, (state_id, after_boss.mana_spent, after_boss) => after_boss.mana_spent)
             end
         end
     end

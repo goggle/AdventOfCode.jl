@@ -44,7 +44,7 @@ function day23(input::String)
     i = 0
     while !isempty(pq)
         i += 1
-        cube = dequeue!(pq)
+        cube = popfirst!(pq).first
         if cube.side == 1
             c = count(intersects(bot, cube) for bot ∈ bots)
             if c > best
@@ -61,7 +61,7 @@ function day23(input::String)
             for ncube ∈ ncubes
                 c = count(intersects(bot, ncube) for bot ∈ bots)
                 c < best && continue
-                enqueue!(pq, ncube, -c)
+                push!(pq, ncube => -c)
             end
         end
     end

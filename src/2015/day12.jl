@@ -1,7 +1,7 @@
-using JSON3
+using JSON
 
 function day12(input::String)
-    json = JSON3.read(input)
+    json = JSON.parse(input)
     return [part1(input), part2(json)]
 end
 

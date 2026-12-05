@@ -16,9 +16,9 @@ function day22(input::String)
     seen[(0, 0, 1)] = 0
     pq = PriorityQueue{NTuple{4,Int},Int}()
     time = 0
-    enqueue!(pq, (0, 0, 1, 0), time)
+    push!(pq, (0, 0, 1, 0) => time)
     while !isempty(pq)
-        x, y, tool, time = dequeue!(pq)
+        x, y, tool, time = popfirst!(pq).first
         for tooln ∈ (0, 1, 2)
             tooln == tool && continue
             tooln == risk_level(x, y, tx, ty, depth) && continue
@@ -31,7 +31,7 @@ function day22(input::String)
                 end
                 continue
             end
-            enqueue!(pq, (x, y, tooln, time + 7), time + 7)
+            push!(pq, (x, y, tooln, time + 7) => time + 7)
         end
         for dir ∈ ((1, 0), (0, 1), (-1, 0), (0, -1))
             xn, yn = x + dir[1], y + dir[2]
@@ -46,7 +46,7 @@ function day22(input::String)
                 end
                 continue
             end
-            enqueue!(pq, (xn, yn, tool, time + 1), time + 1)
+            push!(pq, (xn, yn, tool, time + 1) => time + 1)
         end
     end
     return [total_risk, best_time]

@@ -36,8 +36,8 @@ function dijkstra(passable::BitMatrix, startpos::CartesianIndex{2}, nrows::Int, 
     pq[(startpos[1], startpos[2], start_dir)] = 0
 
     while !isempty(pq)
-        (i, j, dir), cost = peek(pq)
-        dequeue!(pq)
+        (i, j, dir), cost = first(pq)
+        popfirst!(pq)
         cost > dist[i, j, dir] && continue
 
         di, dj = DIRS[dir]

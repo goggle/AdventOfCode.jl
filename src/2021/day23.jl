@@ -198,7 +198,7 @@ function solve(state::State, goal::State, h)
     # camefrom = Dict{State,State}()
     room_entries = (3, 5, 7, 9)
     while !isempty(queue)
-        current = dequeue!(queue)
+        current = popfirst!(queue).first
         current == goal && break
         for (neighbour, cost) ∈ next_states_and_costs(current, room_entries)
             ndist = dist[current] + cost

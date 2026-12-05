@@ -89,7 +89,7 @@ function simulate_fall(data::Vector{Brick}; ignore_brick::Int = 0)
     end
     n_bricks_fall = 0
     while !isempty(pqueue)
-        brick = dequeue!(pqueue)
+        brick = popfirst!(pqueue).first
         n = _nsteps_sinkable(brick, solidsdict)
         if n > 0
             n_bricks_fall += 1

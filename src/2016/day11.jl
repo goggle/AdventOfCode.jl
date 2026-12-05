@@ -104,7 +104,7 @@ end
 
 function solve(initial_state::State, indices::Dict{Symbol,Tuple{Int,Int}})
     queue = PriorityQueue{Tuple{State,Int},Int}()
-    enqueue!(queue, (initial_state, 0) => heuristic(initial_state, indices))
+    push!(queue, (initial_state, 0) => heuristic(initial_state, indices))
     visited = Dict{Any,Int}()
     visited[state_key(initial_state, indices, Vector{Tuple{Int,Int}}(undef, length(indices)))] = 0
     
@@ -112,7 +112,7 @@ function solve(initial_state::State, indices::Dict{Symbol,Tuple{Int,Int}})
     pairs = Vector{Tuple{Int,Int}}(undef, length(indices))
     
     while !isempty(queue)
-        (state, steps), _ = dequeue_pair!(queue)
+        (state, steps), _ = popfirst!(queue)
                 
         if is_goal(state)
             return steps
@@ -139,7 +139,7 @@ function solve(initial_state::State, indices::Dict{Symbol,Tuple{Int,Int}})
                         key = state_key(new_state, indices, pairs)
                         if !haskey(visited, key) || new_steps < visited[key]
                             visited[key] = new_steps
-                            enqueue!(queue, (new_state, new_steps) => new_steps + heuristic(new_state, indices))
+                            push!(queue, (new_state, new_steps) => new_steps + heuristic(new_state, indices))
                         end
                     end
                 end

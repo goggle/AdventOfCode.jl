@@ -14,16 +14,16 @@ function solve(riskmap::Matrix{Int8})
     costmap[1, 1] = 0
     visitedmap = zeros(Bool, size(riskmap)...)
     Q = PriorityQueue{CartesianIndex{2}, Int}()
-    enqueue!(Q, CartesianIndex(1, 1), 0)
+    push!(Q, CartesianIndex(1, 1) => 0)
     while !isempty(Q)
-        current = dequeue!(Q)
+        current = popfirst!(Q).first
         visitedmap[current] = true
         for neigh in (current + x for x in (CartesianIndex(1, 0), CartesianIndex(-1, 0), CartesianIndex(0, 1), CartesianIndex(0, -1)))
             (!checkbounds(Bool, riskmap, neigh) || visitedmap[neigh]) && continue
             newcost = costmap[current] + riskmap[neigh]
             if newcost < costmap[neigh]
                 costmap[neigh] = newcost
-                enqueue!(Q, neigh, newcost)
+                push!(Q, neigh => newcost)
             end
         end
     end

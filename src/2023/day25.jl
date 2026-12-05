@@ -45,7 +45,7 @@ function solve(graph::Dict{Int,Vector{Int}}, total_size::Int)
             if (values(not_connected) |> sum) == -3
                 return length(not_connected) * (total_size - length(not_connected))
             end
-            v = dequeue!(not_connected)
+            v = popfirst!(not_connected).first
             push!(connected, v)
             for n ∈ graph[v]
                 if haskey(not_connected, n)

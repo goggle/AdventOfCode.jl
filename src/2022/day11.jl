@@ -39,16 +39,16 @@ function play_round!(monkeys::Vector{Monkey}, processed::Vector{Int}, divide_by;
     for monkey ∈ monkeys
         for _ ∈ 1:length(monkey.items)
             processed[monkey.id+1] += 1
-            worry_level = dequeue!(monkey.items)
+            worry_level = popfirst!(monkey.items)
             worry_level = monkey.update(worry_level)
             worry_level ÷= divide_by
             if divprod != 0 && monkey.opc == '*'
                 worry_level = mod(worry_level, divprod)
             end
             if mod(worry_level, monkey.divisible) == 0
-                enqueue!(monkeys[monkey.true_throw_id+1].items, worry_level)
+                push!(monkeys[monkey.true_throw_id+1].items, worry_level)
             else
-                enqueue!(monkeys[monkey.false_throw_id+1].items, worry_level)
+                push!(monkeys[monkey.false_throw_id+1].items, worry_level)
             end
         end
     end
@@ -63,7 +63,7 @@ function parse_input(input::AbstractString)
         numbers_match = match(r"\s*Starting\s+items\:\s+(.+)$", lines[2])
         items = Queue{Int}()
         for elem ∈ reverse(parse.(Int, split(numbers_match.captures[1], ",")))
-            enqueue!(items, elem)
+            push!(items, elem)
         end
         opm = match(r"\s+Operation\:\s+new\s+=\s+(\w+|\d+)\s+(\*|\+)\s+(\w+|\d+)", lines[3])
         op2 = opm.captures[3] |> String
