@@ -48,4 +48,8 @@
 
         @test AOC2026.day02() == [3485, 6013]
     end
+
+    @testset "Day 3" begin
+        @test AOC2026.day03() == [270, 821]
+    end
 end
