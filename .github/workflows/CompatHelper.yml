@@ -1,0 +1,53 @@
+# CompatHelper: opens a pull request whenever a dependency releases a new version
+# that the [compat] entries in Project.toml do not allow yet. CI then runs on that
+# pull request and shows whether the update is safe to merge.
+# Docs: https://juliaregistries.github.io/CompatHelper.jl/stable/
+name: CompatHelper
+on:
+  schedule:
+    - cron: '0 4 * * 1'   # every Monday, 04:00 UTC
+  workflow_dispatch:      # "Run workflow" button in the Actions tab
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  CompatHelper:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check if Julia is already available in the PATH
+        id: julia_in_path
+        run: which julia
+        continue-on-error: true
+      - name: Install Julia, but only if it is not already available in the PATH
+        uses: julia-actions/setup-julia@v3
+        with:
+          version: '1'
+          arch: ${{ runner.arch }}
+        if: steps.julia_in_path.outcome != 'success'
+      - name: Add the General registry via Git
+        run: |
+          import Pkg
+          ENV["JULIA_PKG_SERVER"] = ""
+          Pkg.Registry.add("General")
+        shell: julia --color=yes {0}
+      - name: Install CompatHelper
+        run: |
+          import Pkg
+          name = "CompatHelper"
+          uuid = "aa819f21-2bde-4658-8897-bab36330d9b7"
+          version = "3"
+          Pkg.add(; name, uuid, version)
+        shell: julia --color=yes {0}
+      - name: Run CompatHelper
+        run: |
+          import CompatHelper
+          # DropEntry: replace the old compat entry with the new version
+          # (e.g. "0.19.7" -> "0.20") instead of widening it to "0.19.7, 0.20".
+          CompatHelper.main(; entry_type = CompatHelper.DropEntry())
+        shell: julia --color=yes {0}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Pull requests opened with GITHUB_TOKEN do not trigger other workflows, so
+          # CompatHelper pushes its branches with this SSH deploy key (write access)
+          # instead. That way CI runs on every CompatHelper pull request.
+          COMPATHELPER_PRIV: ${{ secrets.COMPATHELPER_PRIV }}

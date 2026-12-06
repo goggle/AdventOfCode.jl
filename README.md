@@ -92,6 +92,13 @@ the public key is a deploy key of `goggle/advent-of-code-input`, the private key
 the secret `DATA_DEPLOY_KEY` of this repository. Without the secret (e.g. pull
 requests from forks), CI still runs but skips the tests that need input data.
 
+**Dependency updates:** [CompatHelper](https://github.com/JuliaRegistries/CompatHelper.jl)
+runs every Monday (or by hand from the Actions tab). When a dependency releases a
+version that `[compat]` in `Project.toml` doesn't allow yet, it opens a pull request
+that updates the entry, and CI runs on it. It pushes with an SSH deploy key with
+write access to this repository (secret `COMPATHELPER_PRIV`), because pull requests
+opened with the default `GITHUB_TOKEN` don't trigger CI.
+
 
 ## Usage
 
