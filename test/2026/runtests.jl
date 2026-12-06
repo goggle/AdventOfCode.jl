@@ -26,4 +26,26 @@
         @test AOC2026.day01(sample) == [186276, 193050]
         @test AOC2026.day01() == [20065374, 226130328]
     end
+
+    @testset "Day 2" begin
+        sample1 = "obbvb"  # p1 == 16
+        sample2 = "roygbv"  # p1 == 11
+        sample3 = "vbgyor"  # p1 == 30
+        sample4 = "vvvvvv"  # p1 == 35
+        sample5 = "rybryb"  # p2 == 32
+        sample6 = "vrvbvg"  # p2 == 33
+        sample7 = "groovyyoyo"  # p2 == 55
+        sample8 = "roygbvroygbvroygbv"  # p2 == 103
+
+        @test AOC2026.day02(sample1)[1] == 16
+        @test AOC2026.day02(sample2)[1] == 11
+        @test AOC2026.day02(sample3)[1] == 30
+        @test AOC2026.day02(sample4)[1] == 35
+        @test AOC2026.day02(sample5)[2] == 32
+        @test AOC2026.day02(sample6)[2] == 33
+        @test AOC2026.day02(sample7)[2] == 55
+        @test AOC2026.day02(sample8)[2] == 103
+
+        @test AOC2026.day02() == [3485, 6013]
+    end
 end
