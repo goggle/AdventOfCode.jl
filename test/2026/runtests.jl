@@ -65,4 +65,18 @@
         @test AOC2026.day05(sample) == [4268, 35332647]
         @test AOC2026.day05() == [29224, 38184659]
     end
+
+    @testset "Day 6" begin
+        sample = """
+            7-8
+            6-9,8
+            1-4,6
+            5-7,6,2
+            9-2,4
+            3-1
+            8-3
+            """
+        @test AOC2026.Day06.day06(sample; targets = ([11, 20], [10, 22], [12, 20]), light = 7) == [6, "12,22"]
+        @test AOC2026.day06() == [215, "37,52"]
+    end
 end
