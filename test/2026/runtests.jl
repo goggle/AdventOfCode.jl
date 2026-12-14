@@ -76,7 +76,22 @@
             3-1
             8-3
             """
-        @test AOC2026.Day06.day06(sample; targets = ([11, 20], [10, 22], [12, 20]), light = 7) == [6, "12,22"]
+        @test AOC2026.Day06.day06(sample; targets=([11, 20], [10, 22], [12, 20]), light=7) == [6, "12,22"]
         @test AOC2026.day06() == [215, "37,52"]
+    end
+
+    @testset "Day 7" begin
+        sample = """
+            A is at 10606,13707
+            B is +17,-161 from A
+            C is -91,+60 from D
+            E is at 10379,13888
+            G is +0,-0 from H
+            SHOVEL is between F and C
+            F is at 9960,13817
+            D is between E and B
+            """
+        @test AOC2026.Day07.locate(sample)("SHOVEL") == "10185,13797"
+        @test AOC2026.day07() == ["11864,12266", "12868,12000"]
     end
 end
